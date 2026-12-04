@@ -54,12 +54,14 @@ dependencies {
 
 ### 1. Setup
 
-Add `configChanges` tag in your `AndroidManifest.xml` to prevent the activity from being recreated
-during screen orientation changes.
+Add the `configChanges` attribute to your activity in `AndroidManifest.xml` so that the activity is
+not recreated when the screen orientation changes. `smallestScreenSize|screenLayout` also covers
+folding and unfolding a foldable device; without them, the activity is recreated and the stream is
+interrupted.
 
 ```xml
 
-<activity android:name=".MainActivity" android:configChanges="keyboardHidden|orientation|screenSize" android:exported="true">
+<activity android:name=".MainActivity" android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout" android:exported="true">
    <intent-filter>
       <action android:name="android.intent.action.MAIN" />
       <category android:name="android.intent.category.LAUNCHER" />
@@ -135,7 +137,7 @@ private fun registerFilter(streamIngest: StreamIngest) {
 private fun observeStreamStatus(streamIngest: StreamIngest) {
     streamIngest.streamStatus.onEach { streamState ->
         when (streamState) {
-            StreamState.INITIALIZED -> {
+            is StreamState.INITIALIZED -> {
                 //streamingest view has been initialized
             }
 
@@ -149,6 +151,10 @@ private fun observeStreamStatus(streamIngest: StreamIngest) {
 
             StreamState.RTMP_SERVER_IS_DISCONNECT -> {
                 //disconnect
+            }
+
+            StreamState.VIDEO_ENCODER_AUTO_SWITCHED_TO_SOFTWARE -> {
+                //video encoder is auto switched to software
             }
         }
     }.launchIn(lifecycleScope)
@@ -205,6 +211,24 @@ Stops the ongoing streaming process.
 
 ```kotlin
 streamIngest.stopStream()
+```
+
+#### Output orientation
+
+Starting from 2.8.0, the stream is sent in **portrait (9:16)** by default, regardless of the device
+orientation, and it stays portrait when the device is rotated while streaming. For example, Medium
+quality is sent as 720×1280 and High as 1080×1920. When the device is in landscape, viewers receive
+the center 9:16 area of the camera image; the preview still shows the full camera image, with a
+frame marking the area being streamed.
+
+> **Note:** In versions before 2.8.0, the stream orientation followed the device orientation. To
+> keep that behavior, set `outputOrientation` to `OutputOrientation.FOLLOW_DEVICE`:
+
+```kotlin
+val streamConfig = StreamConfig(
+    licenseKey = "YOUR_LICENSE_KEY",
+    outputOrientation = OutputOrientation.FOLLOW_DEVICE
+)
 ```
 
 ### 4. release stream
