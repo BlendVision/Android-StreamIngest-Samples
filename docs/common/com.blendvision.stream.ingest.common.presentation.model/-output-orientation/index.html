@@ -62,7 +62,7 @@
   <div class="breadcrumbs"><a href="../../index.html">common</a><span class="delimiter">/</span><a href="../index.html">com.blendvision.stream.ingest.common.presentation.model</a><span class="delimiter">/</span><span class="current">OutputOrientation</span></div>
   <div class="cover ">
     <h1 class="cover"><span>Output</span><wbr><span><span>Orientation</span></span></h1>
-    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":streamingest:common:dokkaHtmlPartial/stage"><div class="symbol monospace"><span class="token keyword">enum </span><a href="index.html">OutputOrientation</a> : <span data-unresolved-link="kotlin/Enum///PointingToDeclaration/">Enum</span><span class="token operator">&lt;</span><span class="token keyword"></span><a href="index.html">OutputOrientation</a><span class="token operator">&gt; </span></div><p class="paragraph">Orientation of the outgoing stream (what viewers receive).</p></div></div>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":streamingest:common:dokkaHtmlPartial/stage"><div class="symbol monospace"><span class="token keyword">enum </span><a href="index.html">OutputOrientation</a> : <span data-unresolved-link="kotlin/Enum///PointingToDeclaration/">Enum</span><span class="token operator">&lt;</span><span class="token keyword"></span><a href="index.html">OutputOrientation</a><span class="token operator">&gt; </span></div><p class="paragraph">Orientation of the outgoing stream, that is, the video that viewers receive.</p></div></div>
   </div>
   <div class="tabbedcontent">
     <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="ENTRY">Entries</button></div>
@@ -79,7 +79,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":streamingest:common:dokkaHtmlPartial/stage"><div class="symbol monospace"><div class="block"><a href="-f-o-l-l-o-w_-d-e-v-i-c-e/index.html">FOLLOW_DEVICE</a></div></div><div class="brief "><p class="paragraph">The stream orientation follows the device orientation at the moment streaming starts, and rotation is locked while streaming. This was the only behaviour before <a href="-p-o-r-t-r-a-i-t/index.html">PORTRAIT</a> existed; it is no longer the default and must be requested explicitly.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":streamingest:common:dokkaHtmlPartial/stage"><div class="symbol monospace"><div class="block"><a href="-f-o-l-l-o-w_-d-e-v-i-c-e/index.html">FOLLOW_DEVICE</a></div></div><div class="brief "><p class="paragraph">The stream orientation follows the device orientation. This is the behavior of SDK versions before 2.8.0.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -94,7 +94,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":streamingest:common:dokkaHtmlPartial/stage"><div class="symbol monospace"><div class="block"><a href="-p-o-r-t-r-a-i-t/index.html">PORTRAIT</a></div></div><div class="brief "><p class="paragraph">Default. The stream is always portrait 9:16, whatever the device / Activity orientation, including rotations while streaming. When the device is landscape the stream is a centered 9:16 crop of the camera image, and the preview marks the streamed region with a frame.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":streamingest:common:dokkaHtmlPartial/stage"><div class="symbol monospace"><div class="block"><a href="-p-o-r-t-r-a-i-t/index.html">PORTRAIT</a></div></div><div class="brief "><p class="paragraph">Default. The stream is always portrait (9:16), regardless of the device orientation, including when the device is rotated while streaming. When the device is in landscape, the stream is the center 9:16 area of the camera image, and the preview marks the streamed area with a frame.</p></div></div></div>
                 </div>
               </div>
             </div>

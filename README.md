@@ -54,9 +54,10 @@ dependencies {
 
 ### 1. Setup
 
-Add `configChanges` tag in your `AndroidManifest.xml` to prevent the activity from being recreated
-during screen orientation changes. `smallestScreenSize|screenLayout` covers folding and unfolding a
-foldable device; without them the activity is recreated and the stream is interrupted.
+Add the `configChanges` attribute to your activity in `AndroidManifest.xml` so that the activity is
+not recreated when the screen orientation changes. `smallestScreenSize|screenLayout` also covers
+folding and unfolding a foldable device; without them, the activity is recreated and the stream is
+interrupted.
 
 ```xml
 
@@ -214,13 +215,14 @@ streamIngest.stopStream()
 
 #### Output orientation
 
-The stream is sent in **fixed portrait 9:16** by default, whatever the device orientation and
-including rotations while streaming: Low is 540×960, Medium 720×1280, High 1080×1920. When the
-device is in landscape, viewers receive the centered 9:16 crop of the camera image; the preview
-still shows the whole image and marks the streamed region with a frame.
+Starting from 2.8.0, the stream is sent in **portrait (9:16)** by default, regardless of the device
+orientation, and it stays portrait when the device is rotated while streaming. For example, Medium
+quality is sent as 720×1280 and High as 1080×1920. When the device is in landscape, viewers receive
+the center 9:16 area of the camera image; the preview still shows the full camera image, with a
+frame marking the area being streamed.
 
-> **Behaviour change:** earlier versions did not fix the output orientation. To keep the previous
-> behaviour, pass `OutputOrientation.FOLLOW_DEVICE`:
+> **Note:** In versions before 2.8.0, the stream orientation followed the device orientation. To
+> keep that behavior, set `outputOrientation` to `OutputOrientation.FOLLOW_DEVICE`:
 
 ```kotlin
 val streamConfig = StreamConfig(
