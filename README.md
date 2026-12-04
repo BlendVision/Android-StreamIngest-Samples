@@ -55,11 +55,12 @@ dependencies {
 ### 1. Setup
 
 Add `configChanges` tag in your `AndroidManifest.xml` to prevent the activity from being recreated
-during screen orientation changes.
+during screen orientation changes. `smallestScreenSize|screenLayout` covers folding and unfolding a
+foldable device; without them the activity is recreated and the stream is interrupted.
 
 ```xml
 
-<activity android:name=".MainActivity" android:configChanges="keyboardHidden|orientation|screenSize" android:exported="true">
+<activity android:name=".MainActivity" android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout" android:exported="true">
    <intent-filter>
       <action android:name="android.intent.action.MAIN" />
       <category android:name="android.intent.category.LAUNCHER" />
@@ -135,7 +136,7 @@ private fun registerFilter(streamIngest: StreamIngest) {
 private fun observeStreamStatus(streamIngest: StreamIngest) {
     streamIngest.streamStatus.onEach { streamState ->
         when (streamState) {
-            StreamState.INITIALIZED -> {
+            is StreamState.INITIALIZED -> {
                 //streamingest view has been initialized
             }
 
@@ -149,6 +150,10 @@ private fun observeStreamStatus(streamIngest: StreamIngest) {
 
             StreamState.RTMP_SERVER_IS_DISCONNECT -> {
                 //disconnect
+            }
+
+            StreamState.VIDEO_ENCODER_AUTO_SWITCHED_TO_SOFTWARE -> {
+                //video encoder is auto switched to software
             }
         }
     }.launchIn(lifecycleScope)
@@ -205,6 +210,23 @@ Stops the ongoing streaming process.
 
 ```kotlin
 streamIngest.stopStream()
+```
+
+#### Output orientation
+
+The stream is sent in **fixed portrait 9:16** by default, whatever the device orientation and
+including rotations while streaming: Low is 540×960, Medium 720×1280, High 1080×1920. When the
+device is in landscape, viewers receive the centered 9:16 crop of the camera image; the preview
+still shows the whole image and marks the streamed region with a frame.
+
+> **Behaviour change:** earlier versions did not fix the output orientation. To keep the previous
+> behaviour, pass `OutputOrientation.FOLLOW_DEVICE`:
+
+```kotlin
+val streamConfig = StreamConfig(
+    licenseKey = "YOUR_LICENSE_KEY",
+    outputOrientation = OutputOrientation.FOLLOW_DEVICE
+)
 ```
 
 ### 4. release stream
